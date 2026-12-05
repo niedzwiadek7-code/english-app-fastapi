@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "english-app-language-tool"
+version = "0.1.0"
+description = "Vocabulary processing and audio generation service"
+requires-python = "==3.14.4"
+dependencies = [
+    "fastapi==0.162.0",
+    "httpx==0.28.1",
+    "openai==3.42.0",
+    "pydantic==2.14.2",
+    "pydantic-ai==1.107.9",
+    "pydantic-ai-slim[openai]==1.107.9",
+    "tenacity==9.1.4",
+    "uvicorn[standard]==0.54.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==8.4.2",
+]
+
+[tool.pytest.ini_options]
+addopts = ["--strict-markers", "-s"]
+markers = [
+    "unit: tests selected for the unit test group",
+    "integration: tests that use external services or integrations",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "T201",
+]
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
