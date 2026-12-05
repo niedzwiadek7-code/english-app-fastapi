@@ -1,0 +1,66 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "language_tool": {
+      "root": ".",
+      "framework": "fastapi",
+      "entrypoint": "app.main:app",
+      "functions": {
+        "app/main.py": {
+          "maxDuration": 300
+        }
+      },
+      "bindings": [
+        {
+          "type": "service",
+          "service": "kokoro",
+          "format": "url",
+          "env": "KOKORO_URL"
+        }
+      ]
+    },
+    "kokoro": {
+      "root": "kokoro/",
+      "runtime": "container",
+      "entrypoint": "Dockerfile.vercel"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/internal/(.*)",
+      "destination": {
+        "service": "language_tool"
+      }
+    },
+    {
+      "source": "/health",
+      "destination": {
+        "service": "language_tool"
+      }
+    },
+    {
+      "source": "/docs",
+      "destination": {
+        "service": "language_tool"
+      }
+    },
+    {
+      "source": "/docs/oauth2-redirect",
+      "destination": {
+        "service": "language_tool"
+      }
+    },
+    {
+      "source": "/openapi.json",
+      "destination": {
+        "service": "language_tool"
+      }
+    },
+    {
+      "source": "/redoc",
+      "destination": {
+        "service": "language_tool"
+      }
+    }
+  ]
+}

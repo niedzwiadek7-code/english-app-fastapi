@@ -1,0 +1,6 @@
+FROM ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0
+
+ENV HOST=0.0.0.0
+ENV PORT=80
+
+EXPOSE 80
